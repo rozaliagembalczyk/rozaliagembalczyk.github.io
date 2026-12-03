@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Rozalia Gembalczyk — mathematics graduate and Financial Mathematics MSc student looking for a data science or analytics internship.">
+  <meta name="theme-color" content="#f5f2ec">
+  <title>Rozalia Gembalczyk — Portfolio</title>
+  <style>
+    :root {
+      --paper: #FFF5F5;
+      --ink: #20211f;
+      --muted: #755f45;
+      --line: #F6E2E9;
+      --accent: #9c3d32;
+      --panel: #F7D6D0;
+      --serif: 'Manrope', Georgia, serif;
+      --sans: 'Manrope', 'Lenia Sans', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    a:hover { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 27px 0; border-bottom: 1px solid var(--line);
+      font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .wordmark { font-weight: 700; letter-spacing: .08em; text-decoration: none; }
+    nav { display: flex; gap: 27px; }
+    nav a { text-decoration: none; color: var(--muted); }
+
+    .hero {
+      display: grid; grid-template-columns: 1.45fr .75fr; gap: 60px;
+      padding: 96px 0 88px; align-items: end;
+    }
+    .eyebrow {
+      color: var(--accent); text-transform: uppercase; letter-spacing: .16em;
+      font-size: 11px; font-weight: 700; margin: 0 0 22px;
+    }
+    h1 {
+      font: 400 clamp(54px, 8vw, 106px)/.98 var(--serif);
+      letter-spacing: -.05em; margin: 0; max-width: 760px;
+    }
+    h1 em { color: var(--accent); font-weight: 400; }
+    .hero-note { border-left: 1px solid var(--accent); padding: 4px 0 4px 23px; }
+    .hero-note p { margin: 0 0 18px; font: 18px/1.55 var(--serif); }
+    .meta { color: var(--muted); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+
+    .intro {
+      display: grid; grid-template-columns: 1fr 2fr; gap: 50px;
+      border-top: 1px solid var(--line); padding: 30px 0 74px;
+    }
+    .section-label {
+      color: var(--accent); font-size: 11px; letter-spacing: .15em;
+      text-transform: uppercase; font-weight: 700; margin: 0;
+    }
+    .intro-copy { max-width: 680px; font: 22px/1.5 var(--serif); margin: 0 0 16px; }
+    .intro-sub { max-width: 640px; color: var(--muted); font-size: 14.5px; margin: 0; }
+
+    .section-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-top: 1px solid var(--line); padding: 26px 0 32px; gap: 16px;
+    }
+    h2 { font: 400 clamp(36px, 4.8vw, 60px)/1.02 var(--serif); letter-spacing: -.04em; margin: 0; }
+    .section-index { color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+
+    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
+    .project {
+      border-top: 1px solid var(--line); padding: 24px 0 32px;
+      display: flex; flex-direction: column; min-height: 245px;
+    }
+    .project-top { display: flex; justify-content: space-between; gap: 16px; }
+    .project-number { color: var(--accent); font: 16px var(--serif); }
+    .project-type { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .12em; text-align: right; }
+    h3 { font: 400 28px/1.14 var(--serif); letter-spacing: -.025em; margin: 24px 0 12px; }
+    .project p { color: var(--muted); font-size: 14px; max-width: 470px; margin: 0 0 24px; }
+    .project-link {
+      margin-top: auto; font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .1em; text-decoration: none;
+    }
+    .project-link span { color: var(--accent); padding-left: 6px; }
+    .project-more { background: rgba(235, 230, 220, 0.35); padding-left: 22px; padding-right: 22px; }
+
+    .skills-band {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 70px;
+      border-top: 1px solid var(--line); padding: 62px 0 70px;
+    }
+    .skills-band h2 { font-size: 40px; margin: 12px 0 18px; }
+    .skills-intro { color: var(--muted); font-size: 14px; max-width: 450px; margin: 0 0 28px; }
+    .spec-list { border-top: 1px solid var(--line); }
+    .spec-row {
+      display: grid; grid-template-columns: 145px 1fr; gap: 18px;
+      border-bottom: 1px solid var(--line); padding: 15px 0; font-size: 14px;
+    }
+    .spec-row dt { color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding-top: 3px; }
+    .spec-row dd { margin: 0; }
+
+    .soft-list { border-top: 1px solid var(--line); }
+    .soft-row { border-bottom: 1px solid var(--line); padding: 15px 0; }
+    .soft-row strong { display: block; font: 400 19px/1.3 var(--serif); margin-bottom: 4px; }
+    .soft-row span { display: block; color: var(--muted); font-size: 14px; }
+
+    .lower {
+      display: grid; grid-template-columns: 1fr 1.6fr; gap: 70px;
+      border-top: 1px solid var(--line); padding: 62px 0 74px;
+    }
+    .lower h2 { font-size: 40px; margin: 12px 0 18px; }
+    .lower p { color: var(--muted); font-size: 14px; max-width: 340px; margin: 0; }
+    .timeline { border-top: 1px solid var(--line); }
+    .timeline-item {
+      display: grid; grid-template-columns: 120px 1fr; gap: 18px;
+      border-bottom: 1px solid var(--line); padding: 18px 0;
+    }
+    .date { color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding-top: 4px; }
+    .timeline strong { display: block; font: 400 20px/1.25 var(--serif); margin-bottom: 3px; }
+    .timeline small { display: block; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+    .contact { background: var(--panel); padding: 58px 0 62px; }
+    .contact-inner { display: flex; justify-content: space-between; align-items: end; gap: 30px; }
+    .contact h2 { max-width: 640px; margin-bottom: 10px; }
+    .contact-sub { color: var(--muted); font-size: 14.5px; margin: 0; }
+    .contact-links {
+      display: flex; gap: 22px; flex-wrap: wrap;
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+    }
+
+    footer {
+      padding: 19px 0; color: var(--muted); font-size: 10px;
+      letter-spacing: .1em; text-transform: uppercase; display: flex; justify-content: space-between;
+    }
+
+    @media (max-width: 740px) {
+      .wrap { width: min(100% - 34px, 600px); }
+      header { align-items: flex-start; gap: 20px; }
+      nav { gap: 13px; flex-wrap: wrap; justify-content: flex-end; font-size: 10px; }
+      .hero { grid-template-columns: 1fr; gap: 36px; padding: 68px 0 60px; }
+      .hero-note { max-width: 460px; }
+      .intro { grid-template-columns: 1fr; gap: 16px; padding-bottom: 52px; }
+      .intro-copy { font-size: 19px; }
+      .projects { grid-template-columns: 1fr; }
+      .project { min-height: 210px; }
+      .project-more { padding-left: 0; padding-right: 0; background: transparent; }
+      .skills-band, .lower { grid-template-columns: 1fr; gap: 48px; padding: 50px 0; }
+      .spec-row, .timeline-item { grid-template-columns: 1fr; gap: 6px; }
+      .contact-inner { display: block; }
+      .contact-links { margin-top: 28px; }
+      footer { gap: 12px; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="wordmark" href="#top">Rozalia Gembalczyk</a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Selected work</a>
+        <a href="#skills">Skills</a>
+        <a href="#background">Background</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Mathematics · Data Science · Analytics</p>
+          <h1>Understanding <em>data</em>. <br> Finding patterns. <br> Solving problems.</h1>
+        </div>
+        <aside class="hero-note">
+          <p>I'm Rozalia — a Mathematics graduate and Financial Mathematics MSc student at AGH University of Kraków, currently looking for an internship connected to data science or analytics</p>
+          <div class="meta">Kraków or remote · Available for internships</div>
+        </aside>
+      </section>
+
+      <section class="intro" id="about">
+        <p class="section-label">About</p>
+        <div>
+          <p class="intro-copy">I enjoy working through complex problems, finding structure in data, and understanding what causes the results.</p>
+          <p class="intro-sub">Between a mathematics degree and an internship in supply data analytics, I've learned that useful analysis depends as much on asking clear questions and explaining limits honestly as it does on the formulas or code.</p>
+        </div>
+      </section>
+
+      <section id="work">
+        <div class="section-head">
+          <h2>Selected work</h2>
+          <span class="section-index">01 — 05 / Projects</span>
+        </div>
+                  <article class="project">
+            <div class="project-top">
+              <span class="project-number">05</span>
+              <span class="project-type">SQL · R · Statistical Analysis</span>
+            </div>
+            <h3>European Energy Market Analysis (2015–2025)</h3>
+            <p>A data analysis project which explores cross-country differences, temporal patterns and relationships between electricity prices, energy production and other economic indicators.</p>
+            <a class="project-link" href="https://https://github.com/rozaliagembalczyk/European-Energy-Market-Analysis-2015-2025-" target="_blank" rel="noopener">View repository <span>↗</span></a>
+          </article>
+
+                  <article class="project">
+            <div class="project-top">
+              <span class="project-number">05</span>
+              <span class="project-type">Python · NLP · Machine Learning</span>
+            </div>
+            <h3>AI Research Analysis & Scientific Impact Prediction (2015–2025)</h3>
+            <p>A Python-based data science project exploring the evolution of AI research and investigating whether textual and bibliographic features of scientific publications can help predict their future research impact.</p>
+            <a class="project-link" href="https://https://github.com/rozaliagembalczyk/AI-Research-Analysis-Scientific-Impact-Prediction-2015-2025-" target="_blank" rel="noopener">View repository <span>↗</span></a>
+          </article>
+        
+        <div class="projects">
+          <article class="project">
+            <div class="project-top">
+              <span class="project-number">01</span>
+              <span class="project-type">R · Cleaning · EDA</span>
+            </div>
+            <h3>Apartment Market Analysis</h3>
+            <p>Statistical analysis of apartment listings using R—cleaning the dataset, checking distributions, and building a custom offer-ranking approach to compare listings.</p>
+            <a class="project-link" href="https://github.com/rozaliagembalczyk/R-apartment-market-analysis" target="_blank" rel="noopener">View repository <span>↗</span></a>
+          </article>
+
+          <article class="project">
+            <div class="project-top">
+              <span class="project-number">02</span>
+              <span class="project-type">Python · Simulation · Risk</span>
+            </div>
+            <h3>Monte Carlo Credit Risk</h3>
+            <p>A simulation-based model in Python estimating portfolio-level credit risk and looking at how uncertainty changes potential loss outcomes.</p>
+            <a class="project-link" href="https://github.com/rozaliagembalczyk/Monte-Carlo-Credit-Risk" target="_blank" rel="noopener">View repository <span>↗</span></a>
+          </article>
+
+          <article class="project">
+            <div class="project-top">
+              <span class="project-number">03</span>
+              <span class="project-type">Data analysis · Risk</span>
+            </div>
+            <h3>Credit Risk &amp; Portfolio Profitability</h3>
+            <p>Analysis of a retail loan portfolio of roughly 9,500 records, looking at default-risk patterns alongside overall portfolio profitability.</p>
+            <a class="project-link" href="https://github.com/rozaliagembalczyk/Predictive-Credit-Risk-Portfolio-Profitability-Analysis" target="_blank" rel="noopener">View repository <span>↗</span></a>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="skills-band" id="skills">
+        <div>
+          <p class="section-label">02 — Technical</p>
+          <h2>Tools &amp; methods</h2>
+          <p class="skills-intro">What I reach for when cleaning datasets, testing hypotheses, or putting together reporting for a team.</p>
+          <dl class="spec-list">
+            <div class="spec-row">
+              <dt>Programming</dt>
+              <dd>Python (pandas, numpy, matplotlib, scikit-learn), R (tidyverse, ggplot2), SQL</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Statistics &amp; ML</dt>
+              <dd>Probability, statistical analysis, exploratory data analysis, machine learning, Monte Carlo simulation</dd>
+            </div>
+            <div class="spec-row">
+              <dt>BI &amp; Reporting</dt>
+              <dd>Excel, Power Query, Power BI, Power Automate</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Domain focus</dt>
+              <dd>Financial mathematics, portfolio analysis, forecasting</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div>
+          <p class="section-label">03 — Working style</p>
+          <h2>How I work with a team</h2>
+          <p class="skills-intro">Skills built across mathematical problem-solving and working alongside operational teams.</p>
+          <div class="soft-list">
+            <div class="soft-row">
+              <strong>Plain-spoken communication</strong>
+              <span>I try to explain what an analysis shows-and where its assumptions break down-without hiding behind jargon.</span>
+            </div>
+            <div class="soft-row">
+              <strong>Asking questions early</strong>
+              <span>Before writing code, I make sure I understand the decision or process the numbers are meant to support.</span>
+            </div>
+            <div class="soft-row">
+              <strong>Attention to messy data</strong>
+              <span>Comfortable checking edge cases, validating inputs, and questioning suspicious patterns before trusting a result.</span>
+            </div>
+            <div class="soft-row">
+              <strong>Dependable collaboration</strong>
+              <span>Practiced at Huntsman working to keep recurring data checks and reporting reliable.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lower" id="background">
+        <div>
+          <p class="section-label">04 — Background</p>
+          <h2>Education &amp; experience</h2>
+          <p>Quantitative training at AGH paired with hands-on work in enterprise data reporting.</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="date">2026 — 2028</div>
+            <div>
+              <strong>MSc, Financial Mathematics</strong>
+              <small>AGH University of Kraków</small>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="date">2026</div>
+            <div>
+              <strong>Customer Supply Data Analyst Intern</strong>
+              <small>Huntsman · Data validation, recurring reporting, and process automation with supply teams</small>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="date">Completed 2026</div>
+            <div>
+              <strong>BSc, Mathematics</strong>
+              <small>AGH University of Kraków · Final grade: 4.5/5.0 · The LLL algorithm and its applications in cryptography.</small>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-inner">
+      <div>
+        <p class="eyebrow">05 — Get in touch</p>
+        <h2>Have an interesting problem in mind?</h2>
+        <p class="contact-sub">Open to data science and analytics internships in Kraków or remote.</p>
+      </div>
+      <div class="contact-links">
+        <a href="https://github.com/rozaliagembalczyk" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/rozalia-gembalczyk/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <!-- <a href="mailto:your.email@example.com">Email ↗</a> -->
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <footer>
+      <span>© 2026 Rozalia Gembalczyk</span>
+      <span>Kraków, Poland · Hosted on GitHub Pages</span>
+    </footer>
+  </div>
+</body>
+</html>
